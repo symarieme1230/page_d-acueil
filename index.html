@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plateforme Appels d'Offres Mauritanie</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Main Content */
+        .main-content {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            min-height: 600px;
+        }
+
+        /* Homepage */
+        .homepage {
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .welcome-message {
+            margin-bottom: 50px;
+        }
+
+        .welcome-message h2 {
+            color: #2a5298;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .welcome-message p {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .profiles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .profile-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 40px 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+            border-color: #2a5298;
+            box-shadow: 0 10px 25px rgba(42, 82, 152, 0.1);
+        }
+
+        .profile-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .profile-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2a5298;
+            margin-bottom: 15px;
+        }
+
+        .profile-description {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .profile-features {
+            text-align: left;
+            margin: 20px 0;
+        }
+
+        .feature-item {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Forms */
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .form-section-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2a5298;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .required::after {
+            content: " *";
+            color: #f44336;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #2a5298;
+            box-shadow: 0 0 0 2px rgba(42, 82, 152, 0.1);
+        }
+
+        /* Verification Code */
+        .verification-container {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .verification-code {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 30px 0;
+        }
+
+        .code-input {
+            width: 50px;
+            height: 60px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .code-input:focus {
+            border-color: #2a5298;
+            box-shadow: 0 0 0 2px rgba(42, 82, 152, 0.1);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2a5298, #1e3c72);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(42, 82, 152, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        /* Success Screen */
+        .success-screen {
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+
+        .success-title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #2a5298;
+            margin-bottom: 20px;
+        }
+
+        .success-message {
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Alert */
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            border-left-color: #17a2b8;
+            color: #0c5460;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            border-left-color: #ffc107;
+            color: #856404;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .profiles-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .homepage {
+                padding: 30px 20px;
+            }
+            
+            .verification-code {
+                gap: 5px;
+            }
+            
+            .code-input {
+                width: 40px;
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Plateforme Appels d'Offres Mauritanie</h1>
+            <p>Transparence • Égalité • Confiance</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Page d'Accueil -->
+            <div class="homepage" id="homepage">
+                <div class="welcome-message">
+                    <h2>Bienvenue sur la Plateforme</h2>
+                    <p>Accédez aux appels d'offres publics de la Mauritanie. Choisissez votre profil pour continuer.</p>
+                </div>
+
+                <div class="profiles-grid">
+                    <!-- Entreprise Soumissionnaire -->
+                    <a href="#" class="profile-card" onclick="showEntrepriseForm()">
+                        <div class="profile-icon">🏢</div>
+                        <div class="profile-title">Entreprise Soumissionnaire</div>
+                        <div class="profile-description">
+                            Je représente une entreprise et souhaite participer aux appels d'offres publics.
+                        </div>
+                        <div class="profile-features">
+                            <div class="feature-item">
+                                <span>✅</span> Consultation des appels d'offres
+                            </div>
+                            <div class="feature-item">
+                                <span>✅</span> Préparation des soumissions
+                            </div>
+                            <div class="feature-item">
+                                <span>⏳</span> Soumission après validation
+                            </div>
+                        </div>
+                        <div class="alert alert-info">
+                            <strong>Validation requise :</strong> Inscription avec vérification par email
+                        </div>
+                    </a>
+
+                    <!-- Consultation Publique -->
+                    <a href="public.html" class="profile-card">
+                        <div class="profile-icon">👁️</div>
+                        <div class="profile-title">Consultation Publique</div>
+                        <div class="profile-description">
+                            Je souhaite consulter les appels d'offres et suivre la transparence des marchés.
+                        </div>
+                        <div class="profile-features">
+                            <div class="feature-item">
+                                <span>✅</span> Consultation libre
+                            </div>
+                            <div class="feature-item">
+                                <span>✅</span> Recherche avancée
+                            </div>
+                            <div class="feature-item">
+                                <span>✅</span> Accès immédiat
+                            </div>
+                        </div>
+                        <div class="alert alert-info">
+                            <strong>Accès direct :</strong> Aucune inscription requise
+                        </div>
+                    </a>
+                </div>
+
+                <div style="margin-top: 40px; color: #666; font-size: 0.9rem;">
+                    <p>💡 <strong>Espace Commission :</strong> Accès réservé via URL dédiée pour les membres habilités</p>
+                </div>
+            </div>
+
+            <!-- Formulaire Inscription Entreprise -->
+            <div class="form-container" id="entrepriseForm" style="display: none;">
+                <h2 style="text-align: center; color: #2a5298; margin-bottom: 30px;">Inscription - Entreprise Soumissionnaire</h2>
+                
+                <form onsubmit="submitEntrepriseForm(event)">
+                    <div class="form-section">
+                        <div class="form-section-title">🏢 Informations de l'Entreprise</div>
+                        
+                        <div class="form-group">
+                            <label for="companyName" class="required">Nom de l'entreprise</label>
+                            <input type="text" id="companyName" required placeholder="Ex: SARL Mauritanie BTP">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="rccm" class="required">Numéro RCCM</label>
+                                <input type="text" id="rccm" required placeholder="Ex: RCCM-MR-2023-001">
+                            </div>
+                            <div class="form-group">
+                                <label for="ninea" class="required">Numéro NINEA</label>
+                                <input type="text" id="ninea" required placeholder="Ex: N123456789">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email" class="required">Email professionnel</label>
+                                <input type="email" id="email" required placeholder="contact@entreprise.mr">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone" class="required">Téléphone</label>
+                                <input type="tel" id="phone" required placeholder="+222 XX XX XX XX">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="form-section-title">🔐 Création du Compte</div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="password" class="required">Mot de passe</label>
+                                <input type="password" id="password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmPassword" class="required">Confirmer le mot de passe</label>
+                                <input type="password" id="confirmPassword" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning">
+                        <strong>⚠️ Important :</strong> Après l'inscription, un code de validation sera envoyé à votre email. 
+                        Vous devrez le saisir pour finaliser la création de votre compte.
+                    </div>
+
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button type="button" class="btn btn-secondary" onclick="showHomepage()" style="margin-right: 15px;">
+                            ← Retour
+                        </button>
+                        <button type="submit" class="btn btn-success">
+                            📧 Recevoir le code de validation
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Vérification par Email -->
+            <div class="verification-container" id="verificationScreen" style="display: none;">
+                <div class="success-icon">📧</div>
+                <div class="success-title">Vérification par Email</div>
+                <div class="success-message">
+                    Un code de validation à 6 chiffres a été envoyé à l'adresse :<br>
+                    <strong id="userEmail"></strong><br><br>
+                    Veuillez saisir ce code ci-dessous pour finaliser votre inscription.
+                </div>
+
+                <div class="verification-code">
+                    <input type="text" class="code-input" maxlength="1" oninput="moveToNext(this, 1)">
+                    <input type="text" class="code-input" maxlength="1" oninput="moveToNext(this, 2)">
+                    <input type="text" class="code-input" maxlength="1" oninput="moveToNext(this, 3)">
+                    <input type="text" class="code-input" maxlength="1" oninput="moveToNext(this, 4)">
+                    <input type="text" class="code-input" maxlength="1" oninput="moveToNext(this, 5)">
+                    <input type="text" class="code-input" maxlength="1" oninput="moveToNext(this, 6)">
+                </div>
+
+                <div style="margin: 20px 0;">
+                    <button class="btn btn-secondary" onclick="resendCode()">
+                        ↻ Renvoyer le code
+                    </button>
+                </div>
+
+                <div style="text-align: center;">
+                    <button class="btn btn-primary" onclick="validateCode()">
+                        ✅ Valider et finaliser l'inscription
+                    </button>
+                </div>
+            </div>
+
+            <!-- Inscription Finalisée -->
+            <div class="success-screen" id="successScreen" style="display: none;">
+                <div class="success-icon">✅</div>
+                <div class="success-title">Inscription Réussie !</div>
+                <div class="success-message">
+                    Félicitations ! Votre entreprise <strong id="registeredCompany"></strong> a été inscrite avec succès.<br><br>
+                    
+                    <div class="alert alert-warning">
+                        <strong>⏳ Statut : En attente de validation</strong><br>
+                        Vous pouvez consulter les appels d'offres et préparer vos dossiers, mais vous ne pourrez pas soumissionner tant que la commission n'aura pas validé votre entreprise.
+                    </div>
+
+                    <strong>Prochaine étape :</strong> La commission examinera vos informations sous 24-48 heures. Vous recevrez un email dès que votre compte sera validé.
+                </div>
+                <button class="btn btn-success" onclick="goToEspaceEntreprise()">
+                    🏢 Accéder à mon espace entreprise
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation
+        function showHomepage() {
+            document.getElementById('homepage').style.display = 'block';
+            document.getElementById('entrepriseForm').style.display = 'none';
+            document.getElementById('verificationScreen').style.display = 'none';
+            document.getElementById('successScreen').style.display = 'none';
+        }
+
+        function showEntrepriseForm() {
+            event.preventDefault();
+            document.getElementById('homepage').style.display = 'none';
+            document.getElementById('entrepriseForm').style.display = 'block';
+        }
+
+        // Soumission du formulaire entreprise
+        function submitEntrepriseForm(event) {
+            event.preventDefault();
+            
+            const companyName = document.getElementById('companyName').value;
+            const email = document.getElementById('email').value;
+            
+            // Simuler l'envoi du code
+            document.getElementById('userEmail').textContent = email;
+            document.getElementById('registeredCompany').textContent = companyName;
+            
+            // Afficher l'écran de vérification
+            document.getElementById('entrepriseForm').style.display = 'none';
+            document.getElementById('verificationScreen').style.display = 'block';
+            
+            // Générer un code de démonstration
+            alert(`📧 EMAIL DE VÉRIFICATION (DÉMO)\n\nUn code de validation a été envoyé à : ${email}\n\n🔐 Code de démonstration : 123456\n\n(Ce code fonctionnera pour la démonstration)`);
+        }
+
+        // Gestion du code de vérification
+        function moveToNext(input, nextIndex) {
+            if (input.value.length === 1) {
+                if (nextIndex <= 6) {
+                    const nextInput = document.querySelectorAll('.code-input')[nextIndex - 1];
+                    if (nextInput) {
+                        nextInput.focus();
+                    }
+                }
+            }
+        }
+
+        function resendCode() {
+            alert('📧 Nouveau code envoyé !\n\n🔐 Code de démonstration : 123456');
+        }
+
+        function validateCode() {
+            const codeInputs = document.querySelectorAll('.code-input');
+            let code = '';
+            codeInputs.forEach(input => {
+                code += input.value;
+            });
+            
+            if (code === '123456') { // Code de démonstration
+                document.getElementById('verificationScreen').style.display = 'none';
+                document.getElementById('successScreen').style.display = 'block';
+            } else {
+                alert('❌ Code incorrect\n\nVeuillez saisir le code de démonstration : 123456');
+            }
+        }
+
+        // Redirection vers l'espace entreprise
+        function goToEspaceEntreprise() {
+            // Dans la réalité, cela redirigerait vers l'interface entreprise
+            // Pour la démo, on ouvre une alerte explicative
+            alert(`🏢 REDIRECTION VERS L'ESPACE ENTREPRISE\n\nVous allez accéder à l'interface entreprise que nous avons créée précédemment.\n\n📋 Vous pourrez :\n• Consulter tous les appels d'offres\n• Télécharger les documents\n• Préparer vos soumissions\n• Voir votre historique\n\n🚫 MAIS VOUS NE POURREZ PAS :\n• Soumissionner aux appels d'offres\n• Dépôt des offres\n\n⏳ Ces fonctionnalités seront activées après validation manuelle par la commission.`);
+            
+            // Simulation de redirection
+            window.location.href = 'espace_entreprise.html';
+        }
+
+        // Lien Public - simulation
+        document.querySelector('a[href="public.html"]').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('👁️ ACCÈS DIRECT - ESPACE PUBLIC\n\nRedirection vers l\'interface de consultation publique...\n\n✅ Accès immédiat sans inscription\n✅ Consultation de tous les appels d\'offres\n✅ Recherche et filtres avancés\n✅ Transparence totale');
+            
+            // Simulation de redirection
+            window.location.href = 'espace_public.html';
+        });
+    </script>
+</body>
+</html>
